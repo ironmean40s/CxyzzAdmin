@@ -1,44 +1,73 @@
-CxyzzAdmin
+# CxyzzAdmin
 
 CxyzzAdmin is a standalone administration menu for FiveM, developed by CxyzzLabs.
 
-CxyzzAdmin is designed to work with ESX, QBCore, Qbox and other frameworks.
+Designed to work with ESX, QBCore, Qbox and other frameworks without requiring a SQL database.
 
-Installation
+## Features
 
-1. Place the CxyzzAdmin folder inside your server resources folder.
-2. Open config.lua and configure the script to your preference.
-3. Add the following lines to your server.cfg:
+- Player management and moderation tools
+- Temporary and permanent bans
+- Cached Players and Punishment History
+- In-game report system
+- Staff Duty and NoClip
+- Staff Immunity
+- Vehicle, ped and prop cleanup
+- Discord webhook logging
+- Customizable menu appearance
+- Fully configurable ACE permissions
 
+## Installation
+
+1. Place the `CxyzzAdmin` folder inside your server resources folder.
+2. Open `config.lua` and configure the script to your preference.
+3. Configure your staff ranks and permissions in `permissions.cfg`.
+4. Add the following lines to your `server.cfg`:
+
+```cfg
 exec @CxyzzAdmin/permissions.cfg
 ensure CxyzzAdmin
+```
 
-4. Restart your server and press F10 to open the admin menu.
+5. Assign yourself to the appropriate staff group.
+6. Restart your server and press F10 to open the admin menu.
 
-Commands and Keybinds
+## Keybinds
 
-F10 - Open the admin menu
-F2 - Toggle NoClip
-Q - Stop spectating
+| Keybind | Description |
+| --- | --- |
+| F10 | Open the admin menu |
+| F2 | Toggle NoClip |
+| Q | Stop spectating |
 
-/cxyzzadmin - Open the admin menu
-/calladmin - Submit a report with a reason
-/staffduty - Toggle staff duty when enabled
-/carclear - Schedule vehicle cleanup
-/pedclear - Schedule ped cleanup
-/serverclear - Schedule server entity cleanup
-/cxyzzadmin_unban - Unban a player using their ban ID
+Registered keybinds can be changed through the FiveM settings.
 
-All staff commands require the appropriate ACE permissions. Registered keybinds can be changed through the FiveM settings.
+## Commands
 
-Configuration
+| Command | Description |
+| --- | --- |
+| /cxyzzadmin | Open the admin menu |
+| /calladmin | Submit a report |
+| /staffduty | Toggle staff duty when enabled |
+| /carclear | Schedule vehicle cleanup |
+| /pedclear | Schedule ped cleanup |
+| /serverclear | Schedule server entity cleanup |
+| /cxyzzadmin_unban | Unban a player using their ban ID |
 
-General settings can be changed in config.lua. permissions can be managed in permissions.cfg. or server.cfg
+All staff commands require the appropriate ACE permissions.
+
+## Configuration
+
+- `config.lua` - General script settings.
+- `permissions.cfg` - Staff ranks and ACE permissions.
+- `server.cfg` - Staff assignments and resource startup.
+
+The included staff ranks are examples and can be customized to fit your server. You can create your own groups and choose which permissions each rank should have.
 
 Keep test mode disabled if present and store private Discord webhooks server-side.
 
-License
+## License
 
 Copyright 2026 CxyzzLabs. All rights reserved.
 
-Please read LICENSE.txt before using or modifying the script.
+Please read [LICENSE.txt](LICENSE.txt) before using or modifying the script.
