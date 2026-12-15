@@ -1,0 +1,28 @@
+CxyzzAdmin License
+
+All rights reserved.
+
+You may install, use and modify CxyzzAdmin for your own FiveM servers,
+including commercial servers, provided you have obtained the script
+through an authorized source.
+
+You may not redistribute, resell, sublicense or publicly upload the
+script, in its original or modified form, without prior written
+permission from CxyzzLabs. You may not claim authorship of the original
+script or remove its copyright notice.
+
+You may keep private backup copies and share the script privately with
+members of your development team who need access to maintain your server.
+
+Third-party components, if any, remain subject to their respective
+licenses. This license does not restrict rights granted by those licenses
+or rights that cannot be restricted under applicable law.
+
+The script is provided "as is", without warranty of any kind. To the
+extent permitted by applicable law, CxyzzLabs is not liable for damages,
+data loss or other issues arising from the use of the script.
+
+For permission to redistribute or otherwise use the script outside
+these terms, please contact CxyzzLabs.
+
+Copyright (c) 2026 CxyzzLabs

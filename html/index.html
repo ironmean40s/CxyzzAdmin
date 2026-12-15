@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>CxyzzAdmin</title>
+        <link href="style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <div class="hidden" id="app">
+            <main class="shell">
+                <div class="workspace-top">
+                    <div class="brand">
+                        <img alt="" class="brand-logo" src="logo.png"/>
+                        <div>Cxyzz<span>Admin</span></div>
+                    </div>
+                    <div class="header-actions"><button aria-label="Appearance settings" class="ghost" id="uiSettings" title="Appearance settings"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/settings.png)"></span></button><button aria-label="Expand to Classic Dashboard" class="ghost" id="layoutToggle" title="Expand to Classic Dashboard"><span aria-hidden="true" id="layoutIcon" class="png-icon " style="--icon-image:url(icons/layout-expand.png)"></span></button><button aria-label="Refresh data" id="refresh" title="Refresh data"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/refresh.png)"></span></button><button aria-label="Close menu" class="danger ghost" id="close" title="Close menu"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/x.png)"></span></button></div>
+                </div>
+                <aside class="sidebar">
+                    <div class="nav-caption">WORKSPACE</div>
+                    <nav>
+<button class="nav active" data-page="dashboard"><span class="nav-label"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/hu.png)"></span>Dashboard</span></button><button class="nav" data-page="players"><span class="nav-label"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/players.png)"></span>Players</span><b id="onlineCount">0</b></button><button class="nav" data-page="reports"><span class="nav-label"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/report.png)"></span>Reports</span><b id="reportBadge">0</b></button><button class="nav hidden" data-page="bans" id="banNav"><span class="nav-label"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/no.png)"></span>Ban List</span><b id="banBadge">0</b></button><button class="nav hidden" data-page="management" id="managementNav"><span class="nav-label"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/mana.png)"></span>Server Management</span></button><button class="nav hidden" data-page="cached" id="cachedNav"><span class="nav-label"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/cached.png)"></span>Cached Players</span><b id="cachedBadge">0</b></button></nav>
+                </aside>
+                <section class="content">
+                    <section class="page" id="dashboardPage">
+                        <div class="stats">
+                            <div class="stat"><small>PLAYERS ONLINE</small><strong id="statPlayers">0</strong></div>
+                            <div class="stat"><small>OPEN REPORTS</small><strong id="statReports">0</strong></div>
+                            <div class="stat"><small>ON-DUTY STAFF</small><strong id="statStaff">0</strong></div>
+                            <div class="stat"><small>YOUR SESSION</small><strong id="statSession">00:00</strong></div>
+                        </div>
+                        <div class="dashboard-grid">
+                            <div class="panel server-panel">
+                                <div class="server-metrics">
+                                    <div><small>RESOLVED REPORTS</small><strong id="serverResolvedReports">0 closed</strong></div>
+                                    <div><small>SYSTEM UPTIME</small><strong id="serverUptime">00h 00m 00s</strong></div>
+                                    <div><small>REPORT QUEUE</small><strong id="serverReports">0 open</strong></div>
+                                    <div><small>Active Staff:</small><strong id="serverCoverage">0 On Duty</strong></div>
+                                </div>
+                                <div class="panel-title">
+                                    <div><p class="eyebrow">LIVE SERVER STATUS</p><h2>Server Operations</h2></div>
+                                    <span class="status good" style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><span aria-hidden="true"  class="png-icon  png-colored" style="--icon-image:url(icons/checkmark.png)"></span>OPERATIONAL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="page hidden" id="playersPage">
+                        <div class="toolbar"><input id="search" placeholder="Search by ID or player name..."/></div>
+                        <div class="player-grid" id="playerList"></div>
+                    </section>
+                    <section class="page hidden" id="cachedPage">
+                        <div class="toolbar"><input id="cachedSearch" placeholder="Search cached players by name or identifier..."/><span id="cachedCount">0 cached</span></div>
+                        <div class="player-list-horizontal" id="cachedList"></div>
+                    </section>
+                    <section class="page hidden" id="reportsPage">
+                        <div class="report-tabs"><button class="tab active" data-filter="active">Active</button><button class="tab" data-filter="mine">My Claims</button><button class="tab" data-filter="closed">Closed</button></div>
+                        <div class="reports" id="reportList"></div>
+                    </section>
+                    <section class="page hidden" id="bansPage">
+                        <div class="toolbar"><input id="banSearch" placeholder="Search bans by name, ban ID, Discord ID, FiveM ID, Steam ID, license or reason..."/><span id="banCount">0 bans</span></div>
+                        <div class="layout">
+                            <div class="list" id="banList"></div>
+                            <div class="panel empty" id="banPanel"></div>
+                        </div>
+                    </section>
+                    <section class="page hidden" id="managementPage">
+                        <div class="monitor">
+                            <div class="monitor-title">Live Server Performance <span class="status" id="perfStatus">WAITING</span></div>
+                            <div class="monitor-grid">
+                                <div><small>Scheduler delay</small><strong id="perfDelay">—</strong></div>
+                                <div><small>Average ping</small><strong id="perfAvg">—</strong></div>
+                                <div><small>Highest ping</small><strong id="perfPeak">—</strong></div>
+                                <div><small>Players</small><strong id="perfPlayers">—</strong></div>
+                            </div>
+                            <div class="perf-chart">
+                                <div class="monitor-title">Scheduler delay <small>Last 60 seconds · ms</small></div>
+                                <svg aria-label="Scheduler delay history" id="perfGraph" role="img" viewbox="0 0 320 112"></svg>
+                                <div class="perf-axis"><span>60s ago</span><span>Now</span></div>
+                                <div class="perf-legend"><span><i style="--legend-color:#22c55e"></i>Normal</span><span><i style="--legend-color:#eab308"></i>Elevated</span><span><i style="--legend-color:#ef4444"></i>High</span></div>
+                            </div>
+                            <section class="perf-summary">
+                                <div class="monitor-title">Warnings</div>
+                                <div class="perf-warnings" id="perfWarnings">Waiting for server data…</div>
+                                <div class="perf-uptime">System uptime <strong id="perfUptime">—</strong></div>
+                            </section>
+                        </div>
+                    </section>
+                </section>
+                <section class="appearance hidden" id="appearance">
+                    <div class="appearance-head">
+                        <div class="appearance-heading">
+                            <span class="appearance-emblem"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/apperance.png)"></span></span>
+                            <div><h2>Appearance</h2><small>Customize your workspace</small></div>
+                        </div>
+                        <button aria-label="Close appearance" class="ghost" id="appearanceClose"><span aria-hidden="true"  class="png-icon " style="--icon-image:url(icons/cross2.png)"></span></button>
+                    </div>
+                    <div class="appearance-group" id="positionSetting">
+                        <label>Overlay position</label>
+                        <div class="position-picker"><button aria-label="Previous position" id="positionPrev" type="button">‹</button><output id="positionValue">Top Right</output><button aria-label="Next position" id="positionNext" type="button">›</button></div>
+                        <div aria-label="Overlay position" class="position-tiles" role="group"><button aria-label="Left" data-position="left" type="button"><span class="mini-screen"><i></i></span><span>Left</span></button><button aria-label="Center" data-position="center" type="button"><span class="mini-screen"><i></i></span><span>Center</span></button><button aria-label="Right" data-position="right" type="button"><span class="mini-screen"><i></i></span><span>Right</span></button></div>
+                    </div>
+                    <div hidden=""><output id="scaleValue"></output><input disabled="" id="uiScale" max="80" min="80" type="range" value="80"/></div>
+                    <div class="appearance-group">
+                        <label for="uiOpacity">Panel opacity <output id="opacityValue"></output></label><input id="uiOpacity" max="100" min="90" step="1" type="range"/>
+                        <div class="range-caption"><span>Transparent</span><span>Solid</span></div>
+                    </div>
+                    <div class="appearance-group">
+                        <label for="uiColor">Accent &amp; statistics <span class="appearance-hint" id="hexReadout">#A855F7</span></label><input id="uiColor" type="color"/>
+                        <div class="swatches" id="uiSwatches"></div>
+                    </div>
+                    <div class="appearance-group"><label for="uiNotification">Notification style</label><select id="uiNotification"><option value="bubble">Bubble</option><option value="box">Box</option><option value="circle">Circle</option><option value="triangle">Triangle</option></select></div>
+                    <div class="appearance-footer"><button class="ghost" id="previewNotification">Preview notification</button><button class="ghost" id="uiReset">Reset appearance &amp; position</button></div>
+                </section>
+            </main>
+            <div class="modal hidden" id="playerModal">
+                <div class="modal-card player-modal-card">
+                    <div class="modal-head">
+                        <div><p class="eyebrow">PLAYER PROFILE</p><h2 id="playerModalTitle">Player</h2></div>
+                        <button class="ghost" id="playerModalClose">Close</button>
+                    </div>
+                    <div id="playerModalBody"></div>
+                </div>
+            </div>
+            <div class="modal hidden" id="identifierModal">
+                <div class="modal-card wide">
+                    <div class="modal-head">
+                        <div><p class="eyebrow">SECURE PLAYER DATA</p><h2 id="identifierTitle">Identifiers</h2></div>
+                        <button class="ghost" id="identifierClose">Close</button>
+                    </div>
+                    <div class="identifier-grid" id="identifierGrid"></div>
+                </div>
+            </div>
+            <div class="modal hidden" id="punishmentModal">
+                <div class="modal-card wide punishment-modal-card">
+                    <div class="modal-head">
+                        <div><p class="eyebrow">PLAYER RECORD</p><h2 id="punishmentTitle">Punishment History</h2></div>
+                        <button class="ghost" id="punishmentClose">Close</button>
+                    </div>
+                    <div class="punishment-history punishment-modal-list" id="punishmentList"></div>
+                </div>
+            </div>
+            <div class="modal hidden" id="modal">
+                <div class="modal-card">
+                    <h2 id="modalTitle"></h2><p id="modalText"></p><input id="modalReason" placeholder="Reason..."/>
+                    <div aria-label="Temporary ban duration" class="hidden" id="modalMinutes">
+                        <label for="banDuration">Duration *</label><select id="banDuration"><option value="120">2 Hours</option><option value="480">8 Hours</option><option value="1440">1 Day</option><option value="2880">2 Days</option><option value="10080">1 Week</option><option value="20160">2 Weeks</option><option value="custom">Custom</option></select>
+                        <div id="banCustom" class="hidden">
+                            <label for="banAmount">Custom duration</label>
+                            <div class="custom-ban-row"><input id="banAmount" type="number" min="1" max="720" step="1" value="1" required><select id="banUnit"><option value="60" data-max="720">Hours</option><option value="1440" data-max="30">Days</option><option value="10080" data-max="4">Weeks</option><option value="43200" data-max="1">Months</option></select></div>
+                        </div>
+                    </div>
+                    <div class="modal-actions"><button class="ghost" id="modalCancel">Cancel</button><button id="modalConfirm">Confirm</button></div>
+                </div>
+            </div>
+        </div>
+        <div aria-live="polite" id="notificationStack" role="status"></div>
+        <div class="tx-warning hidden" id="staffWarning">
+            <div class="tx-warning-box">
+                <div class="tx-warning-title"><span>?</span><strong>WARNING</strong><span>?</span></div>
+                <div class="tx-warning-reason" id="warningReason">You have received a warning.</div>
+                <div class="tx-warning-staff" id="warningStaff">Warned by: Staff</div>
+            </div>
+            <div class="tx-warning-dismiss">Hold <kbd>SPACE</kbd> for 10 seconds to dismiss this message.</div>
+            <div class="tx-warning-hold"><i id="warningHoldBar"></i></div>
+        </div>
+        <aside class="hidden" id="spectatePreview">
+            <div class="sp-head"><span aria-hidden="true"  class="png-icon sp-icon" style="--icon-image:url(icons/eye.png)"></span><span class="sp-title">Spectating</span><span class="sp-live">? LIVE</span></div>
+            <div class="sp-player">
+                <div>
+                    <small>Current player</small>
+                    <div id="spName" style="font-weight:700;margin-top:4px">Cxyzz</div>
+                </div>
+            </div>
+            <div class="sp-stats">
+                <div class="sp-stat">
+                    <div class="sp-row"><small>Health</small><strong style="color:#86d9ad">85 / 100</strong></div>
+                    <div aria-label="Health" aria-valuemax="100" aria-valuemin="0" aria-valuenow="85" class="sp-track" role="progressbar">
+                        <div class="sp-fill" style="width:85%;background:#43c77a"></div>
+                    </div>
+                </div>
+                <div class="sp-stat">
+                    <div class="sp-row"><small>Armour</small><strong style="color:#93c5fd">60 / 100</strong></div>
+                    <div aria-label="Armour" aria-valuemax="100" aria-valuemin="0" aria-valuenow="60" class="sp-track" role="progressbar">
+                        <div class="sp-fill" style="width:60%;background:#4d9bf5"></div>
+                    </div>
+                </div>
+            </div>
+            <button id="spStop">Press Q to stop spectating</button>
+        </aside>
+        <script src="app.js"></script>
+    </body>
+</html>
