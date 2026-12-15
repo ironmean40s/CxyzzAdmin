@@ -1,4 +1,4 @@
-# CxyzzAdmin
+# CxyzzAdmin 1.0.0
 
 CxyzzAdmin is a standalone administration menu for FiveM, developed by CxyzzLabs.
 
